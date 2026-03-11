@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Recipes</title>
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+
+<body class="bg-gray-100 p-8">
+    <div class="max-w-6xl mx-auto">
+        <h1 class="text-4xl font-bold mb-8 text-black">Recipes</h1>
+
+        <div id="recipeBox" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"></div>
+    </div>
+
+    <script>
+        // 1. Giriş - Elementlerin ve Değişkenlerin Alınması
+        const recipeBox = document.getElementById("recipeBox");
+        const API_URL = "https://dummyjson.com/recipes";
+
+        // 2. Gelişme - Verinin çekilmesi ve HTML oluşturulması
+        fetch(API_URL)
+            .then((res) => res.json())
+            .then((data) => {
+                const recipes = data.recipes;
+
+                const cardArray = recipes.map(
+                    (tarif) => `
+                        <div class="card bg-base-100 shadow-xl overflow-hidden">
+                            <figure class="h-64">
+                                <img src="${tarif.image}" alt="${tarif.name}" class="w-full h-full object-cover" />
+                            </figure>
+                            
+                            <div class="card-body p-6">
+                                <h2 class="card-title text-2xl font-bold mb-2">${tarif.name}</h2>
+                            
+                                <div class="flex flex-wrap gap-2 mb-4">
+                                    <span class="badge bg-indigo-600 text-white border-none px-3 py-4 rounded-md">${tarif.cuisine}</span>
+                                    <span class="badge bg-pink-500 text-white border-none px-3 py-4 rounded-md">${tarif.difficulty}</span>
+                                    <span class="badge bg-emerald-500 text-white border-none px-3 py-4 rounded-md">${tarif.caloriesPerServing} kcal</span>
+                                </div>
+
+                                <div class="text-gray-600 text-sm mb-4">
+                                    Prep: ${tarif.prepTimeMinutes} min | Cook: ${tarif.cookTimeMinutes} min | Servings: ${tarif.servings}
+                                </div>
+
+                                <div class="flex items-center gap-2 mb-4">
+                                    <span class="text-yellow-400 text-lg ">★★★★★</span>
+                                    <span class="text-gray-500 text-sm font-medium">(${tarif.rating}) - ${tarif.reviewCount} reviews</span>
+                                </div>
+
+                                <div class="card-actions mt-auto">
+                                    ${tarif.tags.map((tag) => `<span class="badge badge-outline border-gray-300 text-gray-600 px-3 py-3 rounded-md">${tag}</span>`).join("")}
+                                </div>
+                            </div>
+                        </div>`
+                );
+
+                const html = cardArray.join("");
+
+                // 3. Sonuç - Arayüze html basılması
+                recipeBox.innerHTML = html;
+            });
+    </script>
+</body>
+
+</html>
