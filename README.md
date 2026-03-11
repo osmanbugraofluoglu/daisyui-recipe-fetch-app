@@ -20,7 +20,7 @@ A modern, responsive web application that dynamically fetches and displays recip
 - [DummyJSON API](https://dummyjson.com/)
 
 ### 🔗 Live Demo
-You can view the live project here: [Insert your GitHub Pages Link Here]
+You can view the live project here: [https://osmanbugraofluoglu.github.io/daisyui-recipe-fetch-app/]
 
 ### 👨‍💻 Author
 **Osman Buğra Ofluoğlu**
@@ -43,7 +43,7 @@ You can view the live project here: [Insert your GitHub Pages Link Here]
 - DummyJSON API
 
 ### 🔗 Canlı Önizleme
-Projeyi canlı olarak buradan inceleyebilirsiniz: [GitHub Pages Linkinizi Buraya Ekleyin]
+Projeyi canlı olarak buradan inceleyebilirsiniz: [https://osmanbugraofluoglu.github.io/daisyui-recipe-fetch-app/]
 
 ### 👨‍💻 Geliştirici
 **Osman Buğra Ofluoğlu**
