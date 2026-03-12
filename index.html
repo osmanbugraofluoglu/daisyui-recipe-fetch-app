@@ -38,22 +38,22 @@
                                 <h2 class="card-title text-2xl font-bold mb-2">${tarif.name}</h2>
                             
                                 <div class="flex flex-wrap gap-2 mb-4">
-                                    <span class="badge bg-indigo-600 text-white border-none px-3 py-4 rounded-md">${tarif.cuisine}</span>
-                                    <span class="badge bg-pink-500 text-white border-none px-3 py-4 rounded-md">${tarif.difficulty}</span>
-                                    <span class="badge bg-emerald-500 text-white border-none px-3 py-4 rounded-md">${tarif.caloriesPerServing} kcal</span>
+                                    <span class="badge bg-indigo-600 text-white border-none p-3.5  rounded-lg">${tarif.cuisine}</span>
+                                    <span class="badge bg-pink-500 text-white border-none p-3.5  rounded-lg">${tarif.difficulty}</span>
+                                    <span class="badge bg-emerald-500 text-white border-none p-3.5 rounded-lg">${tarif.caloriesPerServing} kcal</span>
                                 </div>
 
                                 <div class="text-gray-600 text-sm mb-4">
                                     Prep: ${tarif.prepTimeMinutes} min | Cook: ${tarif.cookTimeMinutes} min | Servings: ${tarif.servings}
                                 </div>
 
-                                <div class="flex items-center gap-2 mb-4">
-                                    <span class="text-yellow-400 text-lg ">★★★★★</span>
+                                <div class="flex items-center gap-1 mb-4">
+                                    <span class="text-yellow-400 text-xl ">★★★★★</span>
                                     <span class="text-gray-500 text-sm font-medium">(${tarif.rating}) - ${tarif.reviewCount} reviews</span>
                                 </div>
 
                                 <div class="card-actions mt-auto">
-                                    ${tarif.tags.map((tag) => `<span class="badge badge-outline border-gray-300 text-gray-600 px-3 py-3 rounded-md">${tag}</span>`).join("")}
+                                    ${tarif.tags.map((tag) => `<span class="badge badge-outline border-gray-800 text-gray-900 p-2.5 font-[450] rounded-lg">${tag}</span>`).join("")}
                                 </div>
                             </div>
                         </div>`
